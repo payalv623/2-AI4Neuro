@@ -1,0 +1,69 @@
+.contact-section {
+  padding: 0 0 34px;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr) auto;
+  gap: 26px;
+  align-items: center;
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 32px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(194, 226, 244, 0.78)),
+    radial-gradient(circle at 90% 10%, rgba(100, 245, 121, 0.24), transparent 18rem);
+  box-shadow: 0 28px 86px rgba(31, 96, 139, 0.16);
+}
+
+.contact-panel h2 {
+  margin: 22px 0 12px;
+  color: #073b65;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.contact-panel p {
+  max-width: 590px;
+  margin: 0;
+  color: #3f6b86;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-cards article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 18px;
+  color: #123f62;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.contact-cards svg {
+  color: #064f8f;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 980px) {
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-panel {
+    padding: 22px;
+  }
+}

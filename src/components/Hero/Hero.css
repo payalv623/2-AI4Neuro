@@ -1,0 +1,275 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(420px, 1.06fr);
+  gap: 34px;
+  align-items: center;
+  min-height: calc(100vh - 104px);
+  padding: 54px 0 68px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero h1 {
+  max-width: 690px;
+  margin: 28px 0 20px;
+  color: #073b65;
+  font-size: clamp(3.3rem, 7vw, 6.45rem);
+  line-height: 0.88;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 0;
+  color: #2f5d7c;
+  font-size: 1.04rem;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.hero-board {
+  position: relative;
+  min-height: 590px;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 36px;
+  background:
+    linear-gradient(142deg, rgba(255, 255, 255, 0.68), rgba(197, 226, 242, 0.76)),
+    radial-gradient(circle at 72% 26%, rgba(100, 245, 121, 0.24), transparent 18rem);
+  box-shadow: 0 32px 100px rgba(31, 96, 139, 0.2);
+  transform: rotate(-2.5deg);
+}
+
+.hero-patient-card {
+  position: absolute;
+  left: 28px;
+  top: 42px;
+  width: 48%;
+  min-width: 245px;
+  transform: rotate(2.5deg);
+}
+
+.hero-person {
+  min-height: 340px;
+}
+
+.hero-badge {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  min-width: 132px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
+  color: #0d3d66;
+  background: rgba(255, 255, 255, 0.83);
+  box-shadow: 0 18px 45px rgba(31, 96, 139, 0.16);
+}
+
+.hero-badge svg {
+  color: #064f8f;
+}
+
+.hero-badge strong {
+  font-size: 1.08rem;
+}
+
+.hero-badge small {
+  color: #4b7590;
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.hero-badge.top {
+  top: 28px;
+  right: -36px;
+}
+
+.hero-badge.bottom {
+  bottom: -24px;
+  left: 34px;
+}
+
+.neuro-orbit {
+  position: absolute;
+  top: 74px;
+  right: 32px;
+  display: grid;
+  width: 260px;
+  height: 260px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  animation: floatPanel 5.6s ease-in-out infinite;
+}
+
+.neuro-orbit::before,
+.neuro-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(6, 79, 143, 0.2);
+  border-radius: 50%;
+}
+
+.neuro-orbit::after {
+  inset: 48px;
+  border-color: rgba(100, 245, 121, 0.34);
+  transform: rotate(42deg);
+}
+
+.brain-core {
+  display: grid;
+  width: 150px;
+  height: 150px;
+  place-items: center;
+  border-radius: 46px;
+  color: #07558d;
+  background: linear-gradient(145deg, #ffffff, #bde5f6);
+  box-shadow: inset -18px -18px 42px rgba(49, 143, 196, 0.18), 0 22px 46px rgba(31, 96, 139, 0.14);
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #64f579;
+  box-shadow: 0 0 24px rgba(100, 245, 121, 0.8);
+}
+
+.dot-one {
+  top: 28px;
+  right: 66px;
+}
+
+.dot-two {
+  right: 18px;
+  bottom: 92px;
+}
+
+.dot-three {
+  left: 42px;
+  bottom: 48px;
+}
+
+.hero-chip-list {
+  position: absolute;
+  right: 30px;
+  bottom: 34px;
+  display: grid;
+  width: min(86%, 540px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  transform: rotate(2.5deg);
+}
+
+.hero-chip {
+  min-height: 132px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 50px rgba(31, 96, 139, 0.12);
+}
+
+.hero-chip > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  color: #083e68;
+  background: #64f579;
+}
+
+.hero-chip strong,
+.hero-chip small {
+  display: block;
+}
+
+.hero-chip strong {
+  margin-top: 18px;
+  color: #0a3d67;
+  font-size: 0.96rem;
+}
+
+.hero-chip small {
+  margin-top: 4px;
+  color: #47728e;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@keyframes floatPanel {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-board {
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding-top: 38px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 17vw, 4.1rem);
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hero-board {
+    min-height: 720px;
+    border-radius: 26px;
+  }
+
+  .hero-patient-card,
+  .neuro-orbit,
+  .hero-chip-list {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+    margin: 18px;
+    transform: none;
+  }
+
+  .neuro-orbit {
+    width: calc(100% - 36px);
+    height: 230px;
+    border-radius: 28px;
+  }
+
+  .hero-chip-list {
+    grid-template-columns: 1fr;
+  }
+}

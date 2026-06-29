@@ -1,0 +1,36 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 8%, rgba(117, 201, 238, 0.7), transparent 34rem),
+    linear-gradient(135deg, #dff1fa 0%, #f8fbff 43%, #eaf5fb 100%);
+}
+
+.page-tilt {
+  position: fixed;
+  z-index: 0;
+  width: 36rem;
+  height: 70rem;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 30px 90px rgba(31, 96, 139, 0.14);
+  pointer-events: none;
+}
+
+.page-tilt-one {
+  top: -18rem;
+  right: 3vw;
+  transform: rotate(-8deg);
+}
+
+.page-tilt-two {
+  bottom: -30rem;
+  left: -10rem;
+  transform: rotate(10deg);
+}
+
+.app-shell > :not(.page-tilt) {
+  position: relative;
+  z-index: 1;
+}

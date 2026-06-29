@@ -1,0 +1,39 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px 0 36px;
+  color: #37627e;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0a3d67;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.footer-brand span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #64f579;
+  background: #073f70;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 620px) {
+  .footer {
+    display: grid;
+  }
+}
