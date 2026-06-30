@@ -6,8 +6,13 @@ function AboutSection() {
   return (
     <section className="about-section section-shell" id="about">
       <div className="about-visual">
-        <div className="placeholder-image about-image">
-          <span>Clinic / research lab image placeholder</span>
+        <div className="clinic-visual about-image" aria-label="Clinical AI dashboard preview">
+          <span className="clinic-building" />
+          <span className="clinic-roof" />
+          <span className="clinic-sign">AI</span>
+          <span className="clinic-screen screen-one" />
+          <span className="clinic-screen screen-two" />
+          <span className="clinic-grid" />
         </div>
         <div className="about-floating-card">
           <BrainCircuit size={28} />

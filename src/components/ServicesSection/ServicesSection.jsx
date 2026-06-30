@@ -7,19 +7,19 @@ const services = [
     icon: <ScanSearch size={24} />,
     title: 'MRI Analysis',
     text: 'Structural brain scan review for volume, region change, and Alzheimer-linked imaging markers.',
-    placeholder: 'MRI image placeholder',
+    visual: 'mri',
   },
   {
     icon: <RadioTower size={24} />,
     title: 'EEG Intelligence',
     text: 'Signal pattern analysis for rhythm, slowing, connectivity, and cognitive decline indicators.',
-    placeholder: 'EEG waveform placeholder',
+    visual: 'eeg',
   },
   {
     icon: <Brain size={24} />,
     title: 'PET Biomarkers',
     text: 'Metabolic and amyloid-sensitive PET support for earlier specialist-led interpretation.',
-    placeholder: 'PET scan placeholder',
+    visual: 'pet',
   },
 ];
 
@@ -34,8 +34,11 @@ function ServicesSection() {
       <div className="service-grid">
         {services.map((service) => (
           <article className="service-card" key={service.title}>
-            <div className="placeholder-image service-image">
-              <span>{service.placeholder}</span>
+            <div className={`service-visual service-visual-${service.visual}`} aria-hidden="true">
+              <span className="visual-core" />
+              <span className="visual-line line-one" />
+              <span className="visual-line line-two" />
+              <span className="visual-line line-three" />
             </div>
             <button className="icon-button service-arrow" aria-label={`Open ${service.title}`}>
               <MoveUpRight size={19} />
