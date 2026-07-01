@@ -1,21 +1,33 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Activity } from "lucide-react";
+import VariableProximity from "../VariableProximity/VariableProximity.jsx";
 import "./Hero.css";
 
 function Hero() {
+  const headingRef = useRef(null);
+
   return (
     <section className="hero section-shell" id="home">
       <div className="hero-copy">
         <div className="eyebrow">
           <Activity size={16} />
-          Early Alzheimer Detection
+          Early Alzheimer's Detection
         </div>
 
-        <h1>AI-powered neuro diagnostics for earlier, clearer decisions.</h1>
+        <h1 ref={headingRef}>
+          <VariableProximity
+            label="AI-powered neuro diagnostics for earlier, clearer decisions."
+            className="hero-variable-title"
+            fromFontVariationSettings="'wght' 520, 'opsz' 12"
+            toFontVariationSettings="'wght' 1000, 'opsz' 64"
+            containerRef={headingRef}
+            radius={145}
+            falloff="gaussian"
+          />
+        </h1>
 
         <p>
-          AI4Neuro brings MRI, EEG, and PET intelligence into one calm clinical
-          experience for early cognitive risk screening and specialist-ready reports.
+        AI4Neuro unifies EEG, MRI, and PET intelligence into a seamless clinical experience, enabling early cognitive risk screening and generating specialist-ready reports.
         </p>
 
         <div className="hero-actions">
@@ -25,9 +37,9 @@ function Hero() {
       </div>
 
       <div className="hero-visual">
-        <div className="image-card doctor-card">
-          <img src="/doctor.png" alt="Doctor" className="hero-image doctor-img" />
-        </div>
+        {/* <div className="image-card doctor-card"> */}
+          {/* <img src="/stethescope2.png" alt="Doctor" className="hero-image doctor-img" /> */}
+        {/* </div> */}
 
         <div className="image-card patient-card">
           <img src="/patient.png" alt="Patient consultation" className="hero-image patient-img" />
@@ -41,13 +53,10 @@ function Hero() {
           />
         </div>
 
-        <div className="brain-card">
-          {/* <img src="/CrystalBrain.png" alt="Crystal Brain" className="hero-image brain-img" /> */}
-          {/* <span className="brain-scan-line" /> */}
-        </div>
+      
 
-        <div className="visual-glow glow-one" />
-        <div className="visual-glow glow-two" />
+        {/* <div className="visual-glow glow-one" />
+        <div className="visual-glow glow-two" /> */}
       </div>
     </section>
   );

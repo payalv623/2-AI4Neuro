@@ -14,7 +14,7 @@ function App() {
   return (
     <main className="app-shell">
       <div className="prism-background" aria-hidden="true">
-        <Prism
+        {/* <Prism
           animationType="rotate"
           timeScale={0.6}
           height={4.5}
@@ -24,7 +24,7 @@ function App() {
           colorFrequency={1}
           noise={0}
           glow={1}
-        />
+        /> */}
       </div>
       <Navbar />
       <Hero />
