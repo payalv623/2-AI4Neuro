@@ -1,0 +1,30 @@
+.scrambled-text {
+  color: #073b65;
+  font-family: "DM Serif Display", "Georgia", "Times New Roman", serif;
+  cursor: crosshair;
+  white-space: normal;
+}
+
+.scrambled-char {
+  display: inline-grid;
+  width: 0.62em;
+  place-items: center;
+  color: inherit;
+  transition: color 160ms ease, text-shadow 160ms ease, transform 160ms ease;
+  will-change: contents, color, text-shadow;
+}
+
+.scrambled-char[data-content=" "] {
+  width: 0.28em;
+}
+
+.scrambled-char-text {
+  display: inline-block;
+}
+
+.scrambled-char.is-scrambling {
+  color: #0b6f85;
+  text-shadow:
+    0 0 8px rgba(100, 245, 121, 0.22),
+    0 0 12px rgba(15, 142, 167, 0.14);
+}

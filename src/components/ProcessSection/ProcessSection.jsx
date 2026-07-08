@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileSearch, MessageSquareText, ScanHeart, Sparkles } from 'lucide-react';
+import GradientText from '../GradientText/GradientText.jsx';
 import './ProcessSection.css';
 
 const steps = [
@@ -14,7 +15,16 @@ function ProcessSection() {
     <section className="process-section section-shell" id="process">
       <div className="process-heading">
         <div className="eyebrow">Workflow</div>
-        <h2>From scan to early insight.</h2>
+        <h2>
+          <GradientText
+            colors={['#073b65', '#0f8ea7', '#64f579']}
+            animationSpeed={8}
+            showBorder={false}
+            className="process-gradient-heading"
+          >
+            From scan to early insight.
+          </GradientText>
+        </h2>
       </div>
       <div className="process-grid">
         {steps.map((step, index) => (

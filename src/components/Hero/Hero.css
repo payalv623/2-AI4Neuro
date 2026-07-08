@@ -303,9 +303,58 @@
   }
 
   .hero-visual {
+    width: min(760px, 100%);
     min-height: 630px;
+    justify-self: center;
   }
 
+}
+
+@media (min-width: 681px) and (max-width: 980px) {
+  .hero-visual {
+    min-height: clamp(520px, 68vw, 630px);
+  }
+
+  .hero-visual::before {
+    inset: 24px 10px 34px;
+    border-radius: 34px;
+  }
+
+  .doctor-card {
+    left: clamp(18px, 5vw, 42px);
+    top: 10px;
+    width: clamp(250px, 35vw, 318px);
+    height: clamp(380px, 52vw, 480px);
+  }
+
+  .doctor-img {
+    width: clamp(320px, 45vw, 360px);
+    height: clamp(470px, 63vw, 526px);
+    right: -18%;
+  }
+
+  .patient-card {
+    left: 50%;
+    top: clamp(286px, 39vw, 328px);
+    width: min(620px, calc(100% - 42px));
+    height: clamp(206px, 31vw, 250px);
+    border-radius: clamp(34px, 7vw, 60px);
+    transform: translateX(-50%);
+  }
+
+  .helix-wrap {
+    left: 50%;
+    top: clamp(138px, 22vw, 190px);
+    width: clamp(260px, 42vw, 330px);
+    height: clamp(132px, 22vw, 176px);
+    transform: translateX(-26%);
+  }
+
+  .helix-img {
+    right: 14%;
+    bottom: 34%;
+    width: 150%;
+  }
 }
 
 @media (max-width: 680px) {
@@ -316,6 +365,7 @@
 
   .hero h1 {
     font-size: clamp(2.55rem, 14vw, 4.1rem);
+    overflow-wrap: anywhere;
   }
 
   .hero-actions {
@@ -324,36 +374,122 @@
   }
 
   .hero-visual {
-    min-height: 610px;
+    min-height: 560px;
   }
 
   .hero-visual::before {
     inset: 18px 0 26px;
     border-radius: 28px;
-    transform: rotate(-1deg);
+    transform: rotate(0deg);
+  }
+
+  .doctor-card {
+    left: 4px;
+    top: 8px;
+    width: min(230px, 58vw);
+    height: 330px;
+    border-radius: 160px 150px 18px 18px;
+  }
+
+  .doctor-img {
+    width: 320px;
+    height: 470px;
+    right: -26%;
+    transform: scale(0.42);
   }
 
   .patient-card {
     left: 10px;
-    top: 344px;
+    top: 306px;
     width: min(360px, calc(100vw - 44px));
-    height: 180px;
+    height: 164px;
     border-radius: 32px 86px 32px 86px;
-  }
+}
 
   .brain-card {
-    right: 8px;
-    top: 92px;
-    width: min(300px, calc(100vw - 64px));
-    height: 310px;
+    right: 0;
+    top: 80px;
+    width: min(230px, 58vw);
+    height: 250px;
     border-radius: 36px;
   }
 
+
   .helix-wrap {
-    left: 34px;
-    top: 214px;
-    width: 250px;
-    height: 132px;
+    left: 118px;
+    top: 144px;
+    width: min(230px, 62vw);
+    height: 116px;
+}
+
+
+
+
+
+
+}
+
+@media (max-width: 557px) {
+  .hero-visual {
+    min-height: 500px;
+    width: 100%;
   }
 
+  .hero-visual::before {
+    inset: 16px 0 24px;
+  }
+
+  .patient-card {
+    left: 50%;
+    top: 278px;
+    width: min(350px, calc(100vw - 34px));
+    height: 190px;
+    border-radius: 30px;
+    transform: translateX(-50%);
+  }
+
+  .patient-img {
+    object-position: 50% 46%;
+    transform: scale(1.02);
+  }
+
+  .helix-wrap {
+    left: 50%;
+    top: 136px;
+    width: min(250px, 62vw);
+    height: 122px;
+    transform: translateX(-28%);
+  }
+
+  .helix-img {
+    right: 14%;
+    bottom: 34%;
+    width: 150%;
+    height: 110%;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: clamp(2.1rem, 13vw, 3rem);
+  }
+
+  .hero p {
+    font-size: 0.96rem;
+  }
+
+  .hero-visual {
+    min-height: 520px;
+  }
+
+  .brain-card {
+    width: min(205px, 56vw);
+    height: 230px;
+  }
+
+    .patient-card {
+        top: 286px;
+        height: 199px;
+        border-radius: 32px 32px 31px 29px;
+    }
 }

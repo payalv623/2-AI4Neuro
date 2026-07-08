@@ -1,0 +1,62 @@
+.animated-gradient-text {
+  position: relative;
+  display: inline-flex;
+  max-width: fit-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.animated-gradient-text.with-border {
+  padding: 0.18rem 0.45rem;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-image: var(--gradient-text-colors);
+  background-size: 300% 100%;
+  animation: gradientTextShift var(--gradient-text-speed) ease-in-out infinite var(--gradient-text-direction);
+  pointer-events: none;
+}
+
+.gradient-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(245, 251, 255, 0.92);
+}
+
+.text-content {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  color: transparent;
+  background-image: var(--gradient-text-colors);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: gradientTextShift var(--gradient-text-speed) ease-in-out infinite var(--gradient-text-direction);
+  filter: drop-shadow(0 12px 24px rgba(15, 142, 167, 0.12));
+}
+
+.animated-gradient-text.pause-on-hover:hover .text-content,
+.animated-gradient-text.pause-on-hover:hover .gradient-overlay {
+  animation-play-state: paused;
+}
+
+@keyframes gradientTextShift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}

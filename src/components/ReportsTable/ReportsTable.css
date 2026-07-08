@@ -1,0 +1,114 @@
+.reports-table-card {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 22px 62px rgba(18, 76, 112, 0.1);
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.table-heading h3 {
+  margin: 0;
+  color: #082f4f;
+  font-size: 1.18rem;
+}
+
+.table-heading button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--dashboard-deep, #075e6d);
+  font-weight: 900;
+  background: var(--dashboard-soft, #dffaff);
+}
+
+.reports-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reports-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.reports-table th,
+.reports-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(12, 85, 121, 0.08);
+  text-align: left;
+}
+
+.reports-table th {
+  color: #668093;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.reports-table td {
+  color: #143d5c;
+  font-size: 0.9rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.reports-table td:nth-child(2) {
+  white-space: normal;
+  min-width: 180px;
+}
+
+.reports-table tbody tr {
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.reports-table tbody tr:hover {
+  background: color-mix(in srgb, var(--dashboard-soft, #dffaff), transparent 42%);
+}
+
+.status-chip {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--dashboard-deep, #075e6d);
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--dashboard-soft, #dffaff);
+}
+
+.status-chip.high-risk,
+.status-chip.processing {
+  color: #b42337;
+  background: #fff1f2;
+}
+
+.status-chip.pending,
+.status-chip.report-pending,
+.status-chip.uploaded {
+  color: #9a5b00;
+  background: #fff7dc;
+}
+
+.status-chip.stable,
+.status-chip.ready,
+.status-chip.completed,
+.status-chip.active,
+.status-chip.updated {
+  color: #087443;
+  background: #e3faee;
+}

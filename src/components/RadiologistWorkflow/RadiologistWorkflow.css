@@ -1,0 +1,587 @@
+.radiologist-workflow {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.radiologist-workflow-header,
+.scan-upload-page,
+.processing-card,
+.technical-notes-card,
+.processed-cases-section {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 22px 62px rgba(18, 76, 112, 0.1);
+}
+
+.radiologist-workflow-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 26px;
+}
+
+.radiologist-workflow-header > div:first-child {
+  min-width: 0;
+}
+
+.radiologist-workflow-header span,
+.scan-page-title span,
+.analysis-result-card > span,
+.visual-result-card > span,
+.processed-heading span {
+  color: var(--dashboard-accent, #0f8ea7);
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.radiologist-workflow-header h2,
+.scan-page-title h3,
+.processed-heading h3 {
+  margin: 6px 0 0;
+  color: #082f4f;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.upload-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.upload-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 950;
+  background: linear-gradient(135deg, var(--dashboard-accent, #7b61ff), var(--dashboard-deep, #5b42d6));
+  box-shadow: 0 18px 42px var(--dashboard-glow, rgba(123, 97, 255, 0.24));
+}
+
+.upload-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  min-width: 210px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 22px 58px rgba(15, 23, 42, 0.18);
+}
+
+.upload-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  color: #0f2f4d;
+  font-weight: 900;
+  background: transparent;
+}
+
+.upload-dropdown button:hover {
+  color: var(--dashboard-deep, #5b42d6);
+  background: var(--dashboard-soft, #f4f1ff);
+}
+
+.scan-upload-page {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 28px;
+}
+
+.scan-page-title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-page-title p {
+  max-width: 680px;
+  margin: 8px 0 0;
+  color: #55748b;
+  font-weight: 720;
+}
+
+.scan-page-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.upload-drop-card,
+.patient-form-card,
+.analysis-result-card,
+.visual-result-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(226, 241, 250, 0.9);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(18, 76, 112, 0.07);
+}
+
+.upload-drop-card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 276px;
+  padding: 24px;
+  text-align: center;
+  border-style: dashed;
+  background:
+    radial-gradient(circle at center, var(--dashboard-card-glow, rgba(123, 97, 255, 0.12)), transparent 9rem),
+    #ffffff;
+}
+
+.upload-cloud {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 24px;
+  color: white;
+  background: linear-gradient(135deg, var(--dashboard-accent, #7b61ff), var(--dashboard-deep, #5b42d6));
+}
+
+.upload-drop-card strong {
+  margin-top: 18px;
+  color: #082f4f;
+  font-size: 1.1rem;
+}
+
+.upload-drop-card span,
+.upload-drop-card small {
+  margin-top: 6px;
+  color: #6b8497;
+  font-weight: 800;
+}
+
+.upload-drop-card button,
+.technical-notes-card button,
+.processed-case-card button {
+  border: 0;
+  color: #ffffff;
+  font-weight: 950;
+  background: linear-gradient(135deg, var(--dashboard-accent, #7b61ff), var(--dashboard-deep, #5b42d6));
+}
+
+.upload-drop-card button {
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border-radius: 14px;
+}
+
+.patient-form-card {
+  padding: 20px;
+}
+
+.patient-form-card h4,
+.technical-notes-card h4,
+.analysis-result-card h4 {
+  margin: 0;
+  color: #082f4f;
+}
+
+.patient-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.patient-form-card label,
+.technical-notes-card label {
+  display: grid;
+  gap: 7px;
+  color: #55748b;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.patient-form-card input,
+.patient-form-card textarea,
+.technical-notes-card textarea {
+  width: 100%;
+  border: 1px solid #dcebf3;
+  border-radius: 14px;
+  color: #0f2f4d;
+  font-weight: 800;
+  background: #f8fcff;
+}
+
+.patient-form-card input {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.patient-form-card textarea,
+.technical-notes-card textarea {
+  min-height: 92px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.notes-field {
+  margin-top: 12px;
+}
+
+.processing-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.processing-card > div:first-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.processing-card > div:first-child svg {
+  color: var(--dashboard-accent, #0f8ea7);
+}
+
+.processing-card strong {
+  color: #082f4f;
+}
+
+.processing-card span {
+  color: #6b8497;
+  font-weight: 780;
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5f2f8;
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dashboard-accent, #7b61ff), var(--dashboard-accent-two, #a78bfa));
+}
+
+.processing-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.processing-steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #eef7ff;
+}
+
+.processing-steps .done {
+  color: #15803d;
+  background: #ecfdf3;
+}
+
+.processing-steps .active {
+  color: var(--dashboard-deep, #6d54c8);
+  background: var(--dashboard-soft, #f3f0ff);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.2fr) repeat(3, minmax(150px, 0.8fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.analysis-result-card,
+.visual-result-card {
+  padding: 18px;
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.result-metrics div {
+  padding: 14px;
+  border-radius: 16px;
+  background: #eef8ff;
+}
+
+.result-metrics strong,
+.result-metrics small {
+  display: block;
+}
+
+.result-metrics strong {
+  color: #082f4f;
+  font-size: 1.25rem;
+}
+
+.result-metrics small {
+  margin-top: 3px;
+  color: #6b8497;
+  font-weight: 850;
+}
+
+.probability-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.probability-bars > div {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 42px;
+  gap: 8px;
+  align-items: center;
+  color: #55748b;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.probability-bars div div {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5f2f8;
+}
+
+.probability-bars i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dashboard-accent, #7b61ff), var(--dashboard-accent-two, #a78bfa));
+}
+
+.visual-result-card {
+  display: grid;
+  gap: 12px;
+  min-height: 176px;
+}
+
+.scan-preview-visual,
+.heatmap-visual {
+  display: grid;
+  min-height: 110px;
+  place-items: center;
+  border-radius: 18px;
+  color: var(--dashboard-accent, #0f8ea7);
+  background:
+    repeating-linear-gradient(90deg, var(--dashboard-glow, rgba(123, 97, 255, 0.09)) 0 2px, transparent 2px 18px),
+    radial-gradient(circle at center, var(--dashboard-card-glow, rgba(123, 97, 255, 0.18)), transparent 4rem),
+    #f3fbff;
+}
+
+.heatmap-visual {
+  color: var(--dashboard-accent, #7b61ff);
+  background:
+    radial-gradient(circle at 54% 45%, rgba(239, 68, 68, 0.22), transparent 2rem),
+    radial-gradient(circle at center, var(--dashboard-card-glow, rgba(123, 97, 255, 0.22)), transparent 4rem),
+    #f8fbff;
+}
+
+.biomarkers-card strong {
+  padding: 10px;
+  border-radius: 14px;
+  color: #0f2f4d;
+  font-size: 0.82rem;
+  background: #f3fbff;
+}
+
+.technical-notes-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.technical-notes-card > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--dashboard-accent, #0f8ea7);
+}
+
+.technical-notes-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+}
+
+.processed-cases-section {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.processed-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.processed-case-card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid #e2f1fa;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.processed-case-card strong,
+.processed-case-card span {
+  display: block;
+}
+
+.processed-case-card strong {
+  color: #082f4f;
+}
+
+.processed-case-card span,
+.processed-case-card small,
+.processed-case-card p {
+  margin: 0;
+  color: #647f92;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.case-status {
+  width: fit-content;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 950;
+  background: #ecfdf3;
+}
+
+.case-status.processing {
+  color: #9a5b00;
+  background: #fff7dc;
+}
+
+.processed-case-card button {
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+@media (max-width: 1180px) {
+  .result-grid,
+  .processed-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .radiologist-workflow-header,
+  .scan-page-grid,
+  .result-grid,
+  .processed-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radiologist-workflow-header {
+    display: grid;
+  }
+
+  .upload-menu,
+  .upload-menu-button,
+  .technical-notes-card button {
+    width: 100%;
+  }
+
+  .upload-dropdown {
+    left: 0;
+    right: 0;
+  }
+
+  .patient-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scan-page-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .radiologist-workflow-header,
+  .scan-upload-page,
+  .processing-card,
+  .technical-notes-card,
+  .processed-cases-section {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .upload-menu-button {
+    min-height: 46px;
+    padding-inline: 14px;
+  }
+
+  .upload-drop-card {
+    min-height: 230px;
+    padding: 18px;
+  }
+
+  .upload-cloud {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+  }
+
+  .result-metrics,
+  .probability-bars > div {
+    grid-template-columns: 1fr;
+  }
+
+  .probability-bars > div {
+    gap: 5px;
+  }
+
+  .processing-steps span {
+    width: 100%;
+    border-radius: 14px;
+  }
+}

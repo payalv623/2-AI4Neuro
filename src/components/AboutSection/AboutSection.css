@@ -12,6 +12,8 @@
 
 .about-image {
   position: relative;
+  display: grid;
+  place-items: center;
   min-height: 520px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.78);
@@ -20,6 +22,14 @@
     radial-gradient(circle at 62% 24%, rgba(100, 245, 121, 0.28), transparent 9rem),
     linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(191, 225, 243, 0.72));
   box-shadow: inset 0 -40px 80px rgba(31, 96, 139, 0.1);
+}
+
+.about-doctors-image {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .clinic-visual span {
@@ -133,9 +143,10 @@
 .about-copy h2 {
   margin: 24px 0 18px;
   color: #073b65;
+  font-family: "DM Serif Display", "Georgia", "Times New Roman", serif;
   font-size: clamp(2.1rem, 5vw, 4.45rem);
   line-height: 0.96;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -173,5 +184,33 @@
 
   .about-floating-card {
     right: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-section {
+    gap: 34px;
+    padding-bottom: 76px;
+  }
+
+  .about-image,
+  .about-doctors-image {
+    min-height: 360px;
+  }
+
+  .about-image {
+    border-radius: 26px;
+  }
+
+  .about-floating-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: -72px 16px 0;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(2.05rem, 12vw, 3.35rem);
   }
 }

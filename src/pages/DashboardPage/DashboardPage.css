@@ -1,0 +1,621 @@
+.dashboard-shell {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 90% 4%, var(--dashboard-card-glow, rgba(123, 97, 255, 0.12)), transparent 22rem),
+    radial-gradient(circle at 12% 18%, var(--dashboard-glow, rgba(22, 163, 184, 0.16)), transparent 24rem),
+    #f5fbff;
+}
+
+.dashboard-main {
+  min-width: 0;
+  width: 100%;
+  padding: 0 28px 32px;
+}
+
+.dashboard-sidebar-layer {
+  min-width: 0;
+}
+
+.dashboard-sidebar-backdrop {
+  display: none;
+}
+
+.dashboard-main > *,
+.dashboard-left-column > *,
+.admin-focused-view > *,
+.radiology-service-panel > * {
+  min-width: 0;
+}
+
+.dashboard-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, var(--dashboard-card-glow, rgba(98, 245, 111, 0.16)), transparent 16rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(231, 247, 255, 0.78));
+  box-shadow: 0 24px 70px rgba(18, 76, 112, 0.11);
+}
+
+.dashboard-hero > div:first-child {
+  min-width: 0;
+}
+
+.dashboard-hero span {
+  color: var(--dashboard-accent, #0f8ea7);
+  font-size: 0.82rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard-hero h1 {
+  margin: 10px 0;
+  color: #082f4f;
+  font-size: clamp(1.9rem, 3.6vw, 3.45rem);
+  line-height: 1;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-hero p {
+  max-width: 720px;
+  margin: 0;
+  color: #55748b;
+  font-weight: 720;
+  line-height: 1.55;
+}
+
+.dashboard-route {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: 999px;
+  color: var(--dashboard-deep, #075e6d);
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: var(--dashboard-soft, #dffaff);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dashboard-notice {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--dashboard-accent, #0f9bb3), white 72%);
+  border-radius: 18px;
+  color: var(--dashboard-deep, #075e6d);
+  font-weight: 850;
+  text-align: left;
+  background: color-mix(in srgb, var(--dashboard-soft, #dffaff), white 14%);
+  box-shadow: 0 16px 40px rgba(18, 76, 112, 0.08);
+}
+
+.dashboard-left-column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-focused-view {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.admin-panel {
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, var(--dashboard-card-glow, rgba(97, 245, 213, 0.15)), transparent 12rem),
+    rgba(255, 255, 255, 0.78);
+  box-shadow: 0 22px 62px rgba(18, 76, 112, 0.1);
+}
+
+.admin-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.admin-panel-heading > div,
+.admin-modal-heading > div {
+  min-width: 0;
+}
+
+.admin-panel-heading span,
+.admin-modal-heading span {
+  color: var(--dashboard-accent, #0f8ea7);
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-panel-heading h3,
+.admin-modal-heading h3 {
+  margin: 8px 0 0;
+  color: #082f4f;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.admin-panel-heading button,
+.admin-modal-actions button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--dashboard-deep, #073f70);
+  font-weight: 900;
+  background: var(--dashboard-soft, #dffaff);
+}
+
+.admin-panel-copy {
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: #55748b;
+  font-weight: 720;
+  line-height: 1.6;
+}
+
+.admin-record-grid,
+.admin-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+}
+
+.admin-record,
+.admin-stat-row div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(12, 85, 121, 0.08);
+  border-radius: 18px;
+  color: #143d5c;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.admin-record {
+  cursor: pointer;
+}
+
+.admin-record strong,
+.admin-stat-row strong {
+  color: #082f4f;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-record span,
+.admin-stat-row span,
+.admin-record small {
+  color: #5d788d;
+  font-weight: 760;
+  line-height: 1.4;
+}
+
+.radiology-service-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.radiology-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 14px;
+}
+
+.radiology-flow-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 230px;
+  padding: 18px;
+  border: 1px solid rgba(12, 85, 121, 0.08);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, var(--dashboard-card-glow, rgba(100, 245, 121, 0.14)), transparent 8rem),
+    rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 44px rgba(18, 76, 112, 0.08);
+}
+
+.radiology-flow-card > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 950;
+  background: linear-gradient(135deg, var(--dashboard-accent, #0f9bb3), var(--dashboard-deep, #2563eb));
+}
+
+.radiology-flow-card h4 {
+  margin: 4px 0 0;
+  color: #082f4f;
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+.radiology-flow-card p,
+.radiology-flow-card small {
+  margin: 0;
+  color: #55748b;
+  font-weight: 760;
+  line-height: 1.45;
+}
+
+.radiology-flow-card strong {
+  width: fit-content;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: var(--dashboard-deep, #075e6d);
+  background: var(--dashboard-soft, #dffaff);
+}
+
+.radiology-flow-card button {
+  align-self: end;
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 950;
+  background: var(--dashboard-deep, #064f8f);
+}
+
+.radiology-flow-card.processing.active {
+  border-color: color-mix(in srgb, var(--dashboard-accent, #7b61ff), white 62%);
+  background:
+    radial-gradient(circle at top right, var(--dashboard-glow, rgba(123, 97, 255, 0.18)), transparent 8rem),
+    rgba(255, 255, 255, 0.9);
+}
+
+.radiology-flow-card.result.active {
+  border-color: rgba(18, 149, 112, 0.24);
+  background:
+    radial-gradient(circle at top right, rgba(100, 245, 121, 0.2), transparent 8rem),
+    rgba(255, 255, 255, 0.92);
+}
+
+.radiology-progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5f2f8;
+}
+
+.radiology-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dashboard-accent, #0f8ea7), var(--dashboard-accent-two, #7b61ff));
+  transition: width 260ms ease;
+}
+
+.radiology-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.radiology-status-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.radiology-status-table th,
+.radiology-status-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(12, 85, 121, 0.08);
+  color: #143d5c;
+  text-align: left;
+}
+
+.radiology-status-table th {
+  color: #668093;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.radiology-status-table td {
+  font-size: 0.9rem;
+  font-weight: 760;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 30, 48, 0.42);
+  backdrop-filter: blur(16px);
+}
+
+.admin-modal {
+  width: min(720px, 100%);
+  max-height: min(86vh, 720px);
+  min-width: 0;
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, var(--dashboard-card-glow, rgba(100, 245, 121, 0.18)), transparent 14rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(235, 248, 255, 0.94));
+  box-shadow: 0 34px 90px rgba(10, 45, 72, 0.26);
+}
+
+.admin-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-modal-heading button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #b42337;
+  font-weight: 900;
+  background: #fff1f2;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-form-grid label {
+  display: grid;
+  gap: 8px;
+  color: #476a82;
+  font-weight: 850;
+}
+
+.admin-form-grid input {
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid rgba(12, 85, 121, 0.12);
+  border-radius: 14px;
+  padding: 0 14px;
+  color: #082f4f;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.admin-modal-actions button:last-child {
+  color: #ffffff;
+  background: var(--dashboard-deep, #064f8f);
+}
+
+.patient-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 0;
+  margin-top: 16px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 88% 10%, var(--dashboard-glow, rgba(22, 163, 184, 0.2)), transparent 14rem),
+    rgba(255, 255, 255, 0.82);
+  box-shadow: 0 22px 62px rgba(18, 76, 112, 0.1);
+}
+
+.patient-summary span {
+  color: var(--dashboard-accent, #0f8ea7);
+  font-size: 0.8rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.patient-summary h3 {
+  margin: 10px 0 8px;
+  color: #082f4f;
+  font-size: 1.8rem;
+}
+
+.patient-summary p {
+  margin: 0;
+  color: #55748b;
+  font-weight: 750;
+}
+
+.patient-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.patient-summary-actions button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  font-weight: 900;
+  background: var(--dashboard-deep, #064f8f);
+}
+
+@media (max-width: 1180px) {
+  .dashboard-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .dashboard-sidebar-layer.open {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .dashboard-sidebar-backdrop {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(7, 36, 58, 0.32);
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .dashboard-sidebar-layer.open .dashboard-sidebar-backdrop {
+    opacity: 1;
+  }
+
+  .dashboard-main {
+    padding: 0 20px 30px;
+  }
+
+  .dashboard-content-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 820px) {
+  .radiology-flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .radiology-flow-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .dashboard-main {
+    padding: 0 10px 24px;
+  }
+
+  .dashboard-hero,
+  .patient-summary {
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .dashboard-route {
+    width: fit-content;
+  }
+
+  .patient-summary-actions {
+    justify-content: flex-start;
+  }
+
+  .patient-summary-actions button {
+    width: 100%;
+  }
+
+  .admin-panel-heading,
+  .admin-modal-heading,
+  .admin-modal-actions {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .admin-panel-heading button,
+  .admin-modal-actions button,
+  .admin-modal-heading button {
+    width: 100%;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-main {
+    padding-inline: 8px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: clamp(1.7rem, 11vw, 2.45rem);
+  }
+
+  .dashboard-hero p,
+  .patient-summary p {
+    font-size: 0.92rem;
+  }
+
+  .admin-panel,
+  .reports-table-card {
+    border-radius: 20px;
+  }
+
+  .admin-record,
+  .admin-stat-row div,
+  .radiology-flow-card {
+    padding: 14px;
+  }
+
+  .radiology-status-table {
+    min-width: 540px;
+  }
+}

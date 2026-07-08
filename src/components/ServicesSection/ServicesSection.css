@@ -1,5 +1,6 @@
 .services-section {
   padding: 0 0 96px;
+  overflow: hidden;
 }
 
 .section-heading {
@@ -12,22 +13,53 @@
 .section-heading h2 {
   margin: 0;
   color: #073b65;
-  font-size: clamp(2.25rem, 5vw, 4.9rem);
-  line-height: 0.95;
-  letter-spacing: 0;
+  font-size: clamp(1.25rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
   text-transform: uppercase;
+  white-space: nowrap; 
+}
+
+.services-rotating-text {
+  display: inline-flex;
+  min-width: 3.2ch;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.04em 0.28em 0.08em;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 14px;
+  color: #063a68;
+  vertical-align: baseline;
+  background:
+    linear-gradient(135deg, rgba(100, 245, 121, 0.92), rgba(67, 200, 223, 0.84)),
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.62), transparent 58%);
+  box-shadow: 0 18px 38px rgba(31, 96, 139, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.services-rotating-word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.02em;
+}
+
+.services-rotating-letter {
+  color: #063a68;
+  font-weight: 950;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  width: 100%;
 }
 
 .service-card {
   position: relative;
+  min-width: 0;
   min-height: 490px;
-  padding: 18px;
+  padding: clamp(12px, 1.5vw, 18px);
   border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.68);
@@ -43,7 +75,8 @@
 .service-visual {
   position: relative;
   display: grid;
-  min-height: 245px;
+  aspect-ratio: 16 / 10;
+  min-height: 210px;
   place-items: center;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.82);
@@ -51,6 +84,13 @@
   background:
     radial-gradient(circle at 50% 42%, rgba(100, 245, 121, 0.32), transparent 6rem),
     linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(186, 224, 243, 0.76));
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .service-visual::before,
@@ -167,10 +207,24 @@
 
 @media (max-width: 920px) {
   .service-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .service-card {
     min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-heading h2 {
+    white-space: normal;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-visual {
+    min-height: 180px;
   }
 }

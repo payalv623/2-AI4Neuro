@@ -18,19 +18,19 @@ function ContactSection() {
         <div className="contact-cards">
           <article>
             <Mail size={21} />
-            <span>hello@ai4neuro.com</span>
+            <span>info@praxiatech.ai</span>
           </article>
           <article>
             <Phone size={21} />
-            <span>+91 00000 00000</span>
+            <span>+91 94132 59268</span>
           </article>
           <article>
             <MapPin size={21} />
-            <span>IIT Indore, India</span>
+            <span>Indore, Madhya Pradesh</span>
           </article>
         </div>
 
-        <a className="primary-button" href="mailto:hello@ai4neuro.com">
+        <a className="primary-button" href="mailto:info@praxiatech.ai">
           Contact Team
           <span>
             <MoveUpRight size={17} />

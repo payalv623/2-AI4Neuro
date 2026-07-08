@@ -133,6 +133,7 @@ const VariableProximity = forwardRef(
     return (
       <span
         ref={ref}
+        aria-label={label}
         className={`${className} variable-proximity`}
         style={{ display: 'inline', ...style }}
         {...restProps}
@@ -160,7 +161,6 @@ const VariableProximity = forwardRef(
             {wordIndex < words.length - 1 && <span className="variable-space">&nbsp;</span>}
           </span>
         ))}
-        <span className="sr-only">{label}</span>
       </span>
     );
   }

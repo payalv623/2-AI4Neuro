@@ -1,0 +1,122 @@
+.alerts-panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.actions-card,
+.subscription-card,
+.state-card {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 22px 62px rgba(18, 76, 112, 0.1);
+}
+
+.actions-card h3,
+.subscription-card h3,
+.state-card h3 {
+  margin: 0 0 16px;
+  color: #082f4f;
+  font-size: 1.05rem;
+}
+
+.actions-card > div {
+  display: grid;
+  gap: 10px;
+}
+
+.actions-card button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--dashboard-deep, #073f70);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--dashboard-soft, #dffaff), color-mix(in srgb, var(--dashboard-soft, #ecf4ff), white 30%));
+}
+
+.subscription-card {
+  display: grid;
+  gap: 10px;
+  background:
+    radial-gradient(circle at top right, var(--dashboard-card-glow, rgba(123, 97, 255, 0.18)), transparent 8rem),
+    rgba(255, 255, 255, 0.78);
+}
+
+.subscription-card strong {
+  color: #082f4f;
+  font-size: 1.12rem;
+}
+
+.subscription-card span,
+.subscription-card small,
+.state-card span {
+  color: #5d788d;
+  font-weight: 750;
+}
+
+.alert-list {
+  display: grid;
+  gap: 10px;
+}
+
+.alert-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  color: #315a75;
+  background: var(--dashboard-soft, #edf8ff);
+}
+
+.alert-item.critical {
+  color: #b42337;
+  background: #fff1f2;
+}
+
+.alert-item.locked {
+  color: #6d54c8;
+  background: #f3f0ff;
+}
+
+.alert-item.pending {
+  color: #9a5b00;
+  background: #fff7dc;
+}
+
+.alert-item strong,
+.alert-item span {
+  display: block;
+}
+
+.alert-item strong {
+  color: inherit;
+  font-size: 0.86rem;
+}
+
+.alert-item span {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.state-card {
+  display: grid;
+  gap: 12px;
+}
+
+.state-card div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(239, 248, 255, 0.8);
+}
+
+.state-card strong {
+  color: #082f4f;
+  font-size: 0.86rem;
+}
